@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I LOVE YOU 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+}
+
+/* Glowing top text */
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 4em;
+    margin-top: 50px;
+    color: #fff;
+    text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91, 0 0 30px #ff6f91;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff6f91, 0 0 10px #ff6f91; }
+    to { text-shadow: 0 0 20px #ff6f91, 0 0 40px #ff6f91; }
+}
+
+/* Center pulsing heart */
+.heart {
+    font-size: 6em;
+    color: red;
+    animation: pulse 1s infinite;
+    margin: 20px 0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Text paragraphs */
+p {
+    font-size: 1.5em;
+    width: 80%;
+    margin: 20px auto;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 2s;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    font-size: 1.2em;
+    color: #fff9;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 6s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Falling hearts */
+.falling-heart {
+    position: absolute;
+    font-size: 1.2em;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Floating sparkles */
+.sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: sparkleAnim 4s linear infinite;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: translateY(0px) translateX(0px); opacity: 0.8; }
+    50% { opacity: 0.3; }
+    100% { transform: translateY(-600px) translateX(50px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>I LOVE YOU 💖</h1>
+<div class="heart">❤️</div>
+<p>
+My darling, every single moment I think of you makes my heart beat faster.  
+You are my sunshine, my comfort, my everything. I promise to cherish and love you forever, my love.
+</p>
+<p>
+You are my world, my happiness, my baby girl.  
+Nothing in this universe can compare to what I feel for you.  
+Always and forever, I’m yours.
+</p>
+<footer>Made with love by Katsu 🥀</footer>
+
+<!-- Falling hearts script -->
+<script>
+function createFallingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'falling-heart';
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createFallingHeart, 400);
+
+// Click hearts
+document.body.addEventListener('click', (e) => {
+    const clickHeart = document.createElement('div');
+    clickHeart.textContent = '💖';
+    clickHeart.style.position = 'absolute';
+    clickHeart.style.left = e.pageX + 'px';
+    clickHeart.style.top = e.pageY + 'px';
+    clickHeart.style.fontSize = '2em';
+    clickHeart.style.animation = 'pulse 0.8s ease';
+    document.body.appendChild(clickHeart);
+    setTimeout(() => clickHeart.remove(), 800);
+});
+
+// Floating sparkles
+for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.style.top = Math.random() * window.innerHeight + 'px';
+    document.body.appendChild(sparkle);
+}
+</script>
+
+<!-- Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
